@@ -7,7 +7,7 @@ struct integral_sequence{
 };
 ```
 
-In c++ meta programming, `integral_sequence` is frequently used as an infrastructure template for tuple decomposition. For example, you would need it to implement `std::apply`.
+In c++ meta programming, `integral_sequence` is frequently used as an infrastructure template for unpacking tuples. For example, you would need it to implement `std::apply`.
 
 `make_integral_sequence` is used to create `integral_sequence` with a variadic size-N list of increasing integers where N is a template input in `make_integral_sequence`. For example, the following two templates are the same.
 
