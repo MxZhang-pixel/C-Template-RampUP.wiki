@@ -15,7 +15,7 @@ In c++ meta programming, `integral_sequence` is frequently used as an infrastruc
 static_assert(std::is_same_v<make_integral_sequence<5>, integral_sequence<0,1,2,3,4>>); 
 ```
 
-Recursion is one way to do this. Starting from the base case.
+The most CS educated intuition is recursion. To implement this idea, we start off building a base case.
 
 ```c++
 template<>
