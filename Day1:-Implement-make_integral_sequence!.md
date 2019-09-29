@@ -19,13 +19,25 @@ Recursion is one way to do this. Starting from the base case.
 
 ```c++
 template<>
-struct __make_integral_sequence<0> {
+struct _make_integral_sequence_IMPL<0> {
     using type = integral_sequence<>;
 };
 ```
 And then the non-base case
 ```c++
- 
-```
+template<unsigned ... I1>
+struct __concatenate_IMPL__<integral_sequence<I1...>> {
+    using type = integral_sequence<I1..., integral_sequence<I1...>::size>;
+};
 
-  
+template<unsigned N>
+struct _make_integral_sequence_IMPL{
+    using type = typename __concatenate_IMPL__<typename _make_integral_sequence_IMPL<N-1>::type>::type;
+};
+```
+Then the actual interface
+```c++
+template<unsigned N>
+using make_integral_sequence = typename _make_integral_sequence_IMPL<N>::type;
+```
+Have a good day! Will go through a more efficient way soon.
