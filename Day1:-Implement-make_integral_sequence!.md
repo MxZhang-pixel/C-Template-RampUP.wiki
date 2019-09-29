@@ -26,13 +26,13 @@ struct _make_integral_sequence_IMPL<0> {
 And then the non-base case
 ```c++
 template<unsigned ... I1>
-struct __concatenate_IMPL__<integral_sequence<I1...>> {
+struct __succ_IMPL__<integral_sequence<I1...>> {
     using type = integral_sequence<I1..., integral_sequence<I1...>::size>;
 };
 
 template<unsigned N>
 struct _make_integral_sequence_IMPL{
-    using type = typename __concatenate_IMPL__<typename _make_integral_sequence_IMPL<N-1>::type>::type;
+    using type = typename __succ_IMPL__<typename _make_integral_sequence_IMPL<N-1>::type>::type;
 };
 ```
 Then the actual interface
@@ -69,7 +69,7 @@ struct __concatenate__<integral_sequence<I1...>, integral_sequence<I2...>> {
 ```
 
 And then the non-base cases and final interface for cleanness.
-```
+```c++
 template<unsigned N>
 struct __make_integral_sequence{
     using type = typename __concatenate__<typename __make_integral_sequence<N/2>::type, typename __make_integral_sequence<N-N/2>::type>::type;
