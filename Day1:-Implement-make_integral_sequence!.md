@@ -40,4 +40,4 @@ Then the actual interface
 template<unsigned N>
 using make_integral_sequence = typename _make_integral_sequence_IMPL<N>::type;
 ```
-Have a good day! Will go through a more efficient way soon.
+Have a good day! Will introduce another more efficient solution soon.
