@@ -15,7 +15,17 @@ In c++ meta programming, `integral_sequence` is frequently used as an infrastruc
 static_assert(std::is_same_v<make_integral_sequence<5>, integral_sequence<0,1,2,3,4>>); 
 ```
 
-CS educated people will first think of recursion, which is the right way to do. 
+Recursion is one way to do this. Starting from the base case.
+
+```c++
+template<>
+struct __make_integral_sequence<0> {
+    using type = integral_sequence<>;
+};
+```
+And then the non-base case
+```c++
  
+```
 
   
