@@ -40,4 +40,41 @@ Then the actual interface
 template<unsigned N>
 using make_integral_sequence = typename _make_integral_sequence_IMPL<N>::type;
 ```
-Have a good day! Will introduce another more efficient solution soon.
+
+The solution requires `O(N)` compile time and zero runtime. Can we do `O(lgN)`? Absolutely, the most cs educated intuition is recursion in the middle!
+
+We start off writing the base cases. With N = 0 and N = 1.
+
+```c++
+template<>
+struct __make_integral_sequence<0> {
+    using type = integral_sequence<>;
+};
+
+template<>
+struct __make_integral_sequence<1> {
+    using type = integral_sequence<0>;
+};
+```
+
+And then the helper function to concatenate two integral sequences.
+
+```c++
+template<typename _Ty1, typename _Ty2> struct __concatenate__;
+
+template<unsigned ... I1, unsigned ... I2>
+struct __concatenate__<integral_sequence<I1...>, integral_sequence<I2...>> {
+    using type = integral_sequence<I1..., (sizeof...(I1)+I2)...>;
+};
+```
+
+And then the non-base cases and final interface for cleanness.
+```
+template<unsigned N>
+struct __make_integral_sequence{
+    using type = typename __concatenate__<typename __make_integral_sequence<N/2>::type, typename __make_integral_sequence<N-N/2>::type>::type;
+};
+
+template<unsigned N>
+using make_integral_sequence = typename __make_integral_sequence<N>::type;
+```
