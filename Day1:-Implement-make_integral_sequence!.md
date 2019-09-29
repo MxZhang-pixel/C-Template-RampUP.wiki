@@ -1,4 +1,4 @@
-Today, I've decided to start ramping up things about c++ template, not only because they are super useful for writing clean and powerful code, but also I love meta-programming. 
+Today, I've decided to start ramping up things about c++ template, not only because they are super useful for writing clean and powerful code, but also becaue we love meta-programming. 
 
 ```c++
 template<unsigned ... Ts>
