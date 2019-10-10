@@ -219,4 +219,4 @@ static_assert(std::is_constructible_v<tuple<int, double, char const*>,
  tuple<int, int, bool>, tuple<tuple<tuple<int>>>>);
 //this still compiles... 
 ```
-Now, how do we make it tell the truth?
+Now, how do we make the compiler tell the truth?
