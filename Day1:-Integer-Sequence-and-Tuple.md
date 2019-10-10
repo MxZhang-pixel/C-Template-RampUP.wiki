@@ -207,8 +207,11 @@ Before answering that question, let's see this
 ```
 
 Do you think this static_assert will pass? Can we create such a tuple with int, double and int? No we can't because we can't create a c string by int! 
+
 However, this compiles.
+
 Is the compiler fucking lying to me??
+
 Now, check the constructor signature of myTupleImpl. It's taking a variadic list of template arguments, which basically mean that is_constructible_v returns true for literally everything because what is_constructible_v does is only checking if the declaration exists. We can even do this below and it still compiles! Hmmmmm...
 
 ```c++
