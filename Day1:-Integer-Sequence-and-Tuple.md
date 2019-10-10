@@ -91,7 +91,7 @@ There are plenty of ways to implement tuple that you can think of. For example, 
 The most intuitive implementation, in my opinion, is variadic inheritance. Tuple is broken into small pieces, each of which contains one element.
 ```c++
 template<class ...Types>
-struct tuple:public Types {
+struct tuple:public Types... {
 }
 ```
 Most of people(including me) will first come up with implementation like this in their heads. This will not work and there are 2 reasons. First of all, primitives cannot be inherited. Second, a struct cannot inherit from the same type more than once, which means tuple<int, int, int> will not work at all. 
