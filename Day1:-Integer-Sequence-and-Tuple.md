@@ -204,8 +204,10 @@ Now, does it look good?
 Before answering that question, let's see this
 ```c++
     static_assert(std::is_constructible_v<tuple<int, double, char const*>, int, double, int>);
-```c++
+```
+
 Do you think this static_assert will pass? Can we create such a tuple with int, double and int? No we can't because we can't create a c string by int! But, this `static_assert` didn't fail. ?? Is the compiler fucking lying to me ?? Now, check the constructor signature of myTupleImpl. It's taking a variadic list of template arguments, which basically mean that is_constructible_v returns true for literally everything because what is_constructible_v does is only checking if the declaration exists. We can even do this below and it still compiles! Hmmmmm...
+
 ```c++
     static_assert(std::is_constructible_v<tuple<int, double, char const*>, tuple<int, int, bool>, tuple<tuple<tuple<int>>>>);
 ```
