@@ -215,7 +215,8 @@ Is the compiler fucking lying to me??
 Now, check the constructor signature of myTupleImpl. It's taking a variadic list of template arguments, which basically mean that is_constructible_v returns true for literally everything because what is_constructible_v does is only checking if the declaration exists. We can even do this below and it still compiles! Hmmmmm...
 
 ```c++
-    static_assert(std::is_constructible_v<tuple<int, double, char const*>,
+static_assert(std::is_constructible_v<tuple<int, double, char const*>,
  tuple<int, int, bool>, tuple<tuple<tuple<int>>>>);
 //this still compiles... 
 ```
+Now, how do we make it tell the truth?
