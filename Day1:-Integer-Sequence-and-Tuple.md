@@ -173,6 +173,8 @@ First of all, the implementation above only works when tuple is created on rvalu
     int a = 0;
     const int &b =a;
     auto dummyTuple = make_tuple(b, 0.1, "hi");
+    static_assert(std::is_same_v<getType<2, decltype(dummyTuple)>::type, char const *>);
+    std::cout << get<1>(dummyTuple) << std::endl;
 ```
 Let's review the constructor of tuple impl, the method signature is `myTupleImpl(Args&&... arguments)`. Ahhh, since Args are known in defining the class, it will always take the rvalue reference, which is why we can't pass in lvalue reference. 
 Let us fix that.
