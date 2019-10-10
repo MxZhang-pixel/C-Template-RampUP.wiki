@@ -123,14 +123,14 @@ struct myTupleImpl<integral_sequence<INDICES...>, Args...>:  public myTupleUnit<
 };
 ```
 `myTupleImpl` is the implementation struct of tuple, whose template takes an integral_sequence and list of argument types. Size of Indices pack needs to be the same as the size of args pack. 
-```
+```c++
 template<typename ...Arg2>
 struct tuple : public myTupleImpl<make_integral_sequence<sizeof...(Arg2)>, Arg2...> {
     using myTupleImpl<make_integral_sequence<sizeof...(Arg2)>, Arg2...>::myTupleImpl;
 };
 ```
 The tuple, whose template only takes a list of argument types, is simple as this. As we saw above, make_integral_sequence will generate a N-sized list of increasing sequence starting from 0. 
-```
+```c++
 template<typename ...Args>
 constexpr tuple<std::decay_t<Args>...> make_tuple(Args&&... args) {
     return tuple<std::decay_t<Args>...>(std::forward<Args>(args)...);
