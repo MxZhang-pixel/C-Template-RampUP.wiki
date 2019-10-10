@@ -78,3 +78,20 @@ struct __make_integral_sequence{
 template<unsigned N>
 using make_integral_sequence = typename __make_integral_sequence<N>::type;
 ```
+
+As I mentioned before, `make_integeral_sequence` is often used to unpack variadic types like std tuple. To further ramp up, let's implement our own tuple in 10 minutes. 
+Basically, tuple is a fixed-sized container of items of different types.
+```c++
+    tuple<int, double,  char const*> dummyTuple = make_tuple(1, 0.1, "hi");
+```
+In the case above, dummyTuple is a container where the first item is integer 1, the second item is double 0.1 and the third item is a c string "hi". I would like to first implement my own tuple struct and then some util functions like `make_tuple`.
+
+There are plenty of ways to implement tuple that you can think of. For example, recursively template struct or variadic template struct could both work. 
+
+The most intuitive implementation, in my opinion, is variadic inheritance. Tuple is broken into small pieces, each of which contains one element.
+```c++
+template<class ...Types>
+struct tuple:public Types {
+}
+```
+Can this work? 
