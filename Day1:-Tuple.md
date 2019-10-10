@@ -94,4 +94,74 @@ template<class ...Types>
 struct tuple:public Types {
 }
 ```
-Can this work? 
+Most of people(including me) will first come up with implementation like this in their heads. This will not work and there are 2 reasons. First of all, primitives cannot be inherited. Second, a struct cannot inherit from the same type more than once, which means tuple<int, int, int> will not work at all. 
+
+Variadic inheritance is on the right track. How do we change the struct above so that it can satisfy what we want? How do we make two items of the same type to be actually different types? This is related to what we have already achieved above.
+Use `make_integeral_sequence` to add indices. That's super easy, right?
+```c++
+template<unsigned INDEX, typename Type>
+struct myTupleUnit
+{
+protected:
+    Type data_;
+    myTupleUnit(Type&& data):data_(std::forward<Type>(data)) {
+    }
+};
+```
+I've just randomly named this helper struct as `myTupleUnit`. Apology to snake_case_fans. As you can see, now int item will not be considered the same as another item if and only if they are at the different indices in the tuple.
+
+```c++
+template<typename N, typename ...B>
+struct myTupleImpl;
+
+template<unsigned ...INDICES, typename ...Args>
+struct myTupleImpl<integral_sequence<INDICES...>, Args...>:  public myTupleUnit<INDICES, Args> ...
+{
+    myTupleImpl(Args&&... arguments): myTupleUnit<INDICES, Args>(std::forward<Args>(arguments))... {
+
+    }
+};
+```
+`myTupleImpl` is the implementation struct of tuple, whose template takes an integral_sequence and list of argument types. Size of Indices pack needs to be the same as the size of args pack. 
+```
+template<typename ...Arg2>
+struct tuple : public myTupleImpl<make_integral_sequence<sizeof...(Arg2)>, Arg2...> {
+    using myTupleImpl<make_integral_sequence<sizeof...(Arg2)>, Arg2...>::myTupleImpl;
+};
+```
+The tuple, whose template only takes a list of argument types, is simple as this. As we saw above, make_integral_sequence will generate a N-sized list of increasing sequence starting from 0. 
+```
+template<typename ...Args>
+constexpr tuple<std::decay_t<Args>...> make_tuple(Args&&... args) {
+    return tuple<std::decay_t<Args>...>(std::forward<Args>(args)...);
+}
+``
+`make_tuple` is just one line of code! 
+
+There are also some utils we might need.
+
+```c++
+template<unsigned D, typename E>
+struct getType;
+
+template<unsigned N, typename Arg1, typename ...Arg2>
+struct getType<N, tuple<Arg1, Arg2...>>
+{
+    using type = typename getType<N-1, tuple<Arg2...>>::type;
+};
+
+template<typename Arg1, typename ...Arg2>
+struct getType<0, tuple<Arg1, Arg2...>>
+{
+    using type = Arg1;
+};
+```
+getType will return the type at index N in compile time. Using getType, we can actually implement the method that gets the data of the tuple given an index.
+```c++
+template<unsigned N, typename Tuple, typename DTuple = std::decay_t<Tuple>>
+const typename getType<N, DTuple>::type& get(Tuple && tuple) {
+    using type =  getType<N, DTuple>::type;
+    using unit = myTupleUnit<N, type>;
+    return static_cast<unit>(tuple).data_;
+}
+```
