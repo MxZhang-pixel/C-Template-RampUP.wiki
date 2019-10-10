@@ -122,7 +122,9 @@ struct myTupleImpl<integral_sequence<INDICES...>, Args...>:  public myTupleUnit<
     }
 };
 ```
+
 `myTupleImpl` is the implementation struct of tuple, whose template takes an integral_sequence and list of argument types. Size of Indices pack needs to be the same as the size of args pack. 
+
 ```c++
 template<typename ...Arg2>
 struct tuple : public myTupleImpl<make_integral_sequence<sizeof...(Arg2)>, Arg2...> {
