@@ -167,4 +167,4 @@ const typename getType<N, DTuple>::type& get(Tuple && tuple) {
     return static_cast<unit>(tuple).data_;
 }
 ```
-This code barely works... Now, let's wonder why.
+This code barely works... I was drunk while implementing. Now, let's wake up and wonder why.
