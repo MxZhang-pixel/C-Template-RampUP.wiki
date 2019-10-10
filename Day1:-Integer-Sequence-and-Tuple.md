@@ -167,4 +167,26 @@ const typename getType<N, DTuple>::type& get(Tuple && tuple) {
     return static_cast<unit>(tuple).data_;
 }
 ```
-This code barely works... I was drunk while implementing. Now, let's wake up and wonder why.
+This code barely works... I was drunk while implementing. Now, let's wake up and wonder why. 
+First of all, the implementation above only works when tuple is created on rvalue reference. In other words, the code below will not work as b is const lvalue reference.
+```C++
+    int a = 0;
+    const int &b =a;
+    auto dummyTuple = make_tuple(b, 0.1, "hi");
+```
+Let's review the constructor of tuple impl, the method signature is `myTupleImpl(Args&&... arguments)`. Ahhh, since Args are known in defining the class, it will always take the rvalue reference, which is why we can't pass in lvalue reference. 
+Let us fix that.
+```
+template<typename N, typename ...B>
+struct myTupleImpl;
+
+template<unsigned ...INDICES, typename ...Args>
+struct myTupleImpl<integral_sequence<INDICES...>, Args...>:  public myTupleUnit<INDICES, Args> ...
+{
+    template<typename ...CsctArgs, std::enable_if_t<sizeof...(CsctArgs) == sizeof...(Args), bool> = true >
+    myTupleImpl(CsctArgs&&... arguments): myTupleUnit<INDICES, Args>(std::forward<CsctArgs>(arguments))... {
+
+    }
+};
+```
+Now, does it look good? 
